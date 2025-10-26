@@ -1,0 +1,157 @@
+import type { Bug, Comment, TimeEntry, Approval, User } from "./types"
+
+export const mockUsers: User[] = [
+  {
+    id: "user-1",
+    email: "dev@example.com",
+    name: "John Developer",
+    role: "developer",
+    createdAt: new Date("2024-01-01"),
+  },
+  {
+    id: "user-2",
+    email: "manager@example.com",
+    name: "Jane Manager",
+    role: "manager",
+    createdAt: new Date("2024-01-01"),
+  },
+  {
+    id: "user-3",
+    email: "dev2@example.com",
+    name: "Bob Developer",
+    role: "developer",
+    createdAt: new Date("2024-01-15"),
+  },
+]
+
+export const mockBugs: Bug[] = [
+  {
+    id: "bug-1",
+    title: "Login button not responsive",
+    description: "The login button doesn't respond to clicks on mobile devices",
+    status: "open",
+    priority: "high",
+    createdBy: "user-1",
+    assignedTo: "user-3",
+    createdAt: new Date("2024-10-20"),
+    updatedAt: new Date("2024-10-22"),
+    dueDate: new Date("2024-10-28"),
+    tags: ["ui", "mobile", "critical"],
+    attachments: [],
+  },
+  {
+    id: "bug-2",
+    title: "Database connection timeout",
+    description: "API calls timeout after 30 seconds during peak hours",
+    status: "in-progress",
+    priority: "critical",
+    createdBy: "user-2",
+    assignedTo: "user-1",
+    createdAt: new Date("2024-10-18"),
+    updatedAt: new Date("2024-10-23"),
+    dueDate: new Date("2024-10-25"),
+    tags: ["backend", "database", "performance"],
+    attachments: [],
+  },
+  {
+    id: "bug-3",
+    title: "Typo in welcome message",
+    description: "Welcome message has spelling error: 'Welcom' instead of 'Welcome'",
+    status: "resolved",
+    priority: "low",
+    createdBy: "user-3",
+    assignedTo: "user-1",
+    createdAt: new Date("2024-10-15"),
+    updatedAt: new Date("2024-10-21"),
+    tags: ["ui", "text"],
+    attachments: [],
+  },
+  {
+    id: "bug-4",
+    title: "Export functionality broken",
+    description: "Users cannot export reports to PDF format",
+    status: "open",
+    priority: "medium",
+    createdBy: "user-1",
+    assignedTo: "user-3",
+    createdAt: new Date("2024-10-19"),
+    updatedAt: new Date("2024-10-23"),
+    dueDate: new Date("2024-10-30"),
+    tags: ["feature", "export"],
+    attachments: [],
+  },
+  {
+    id: "bug-5",
+    title: "Memory leak in dashboard",
+    description: "Dashboard component causes memory leak when switching between tabs",
+    status: "in-progress",
+    priority: "high",
+    createdBy: "user-2",
+    assignedTo: "user-1",
+    createdAt: new Date("2024-10-21"),
+    updatedAt: new Date("2024-10-23"),
+    tags: ["performance", "memory"],
+    attachments: [],
+  },
+]
+
+export const mockComments: Comment[] = [
+  {
+    id: "comment-1",
+    bugId: "bug-1",
+    userId: "user-3",
+    content: "I've started investigating this issue. It seems to be a CSS issue with media queries.",
+    createdAt: new Date("2024-10-22"),
+    updatedAt: new Date("2024-10-22"),
+  },
+  {
+    id: "comment-2",
+    bugId: "bug-2",
+    userId: "user-1",
+    content: "Added connection pooling to the database. Testing now.",
+    createdAt: new Date("2024-10-23"),
+    updatedAt: new Date("2024-10-23"),
+  },
+]
+
+export const mockTimeEntries: TimeEntry[] = [
+  {
+    id: "time-1",
+    bugId: "bug-1",
+    userId: "user-3",
+    duration: 120,
+    description: "Debugging mobile responsiveness",
+    date: new Date("2024-10-22"),
+    createdAt: new Date("2024-10-22"),
+  },
+  {
+    id: "time-2",
+    bugId: "bug-2",
+    userId: "user-1",
+    duration: 240,
+    description: "Implementing connection pooling",
+    date: new Date("2024-10-23"),
+    createdAt: new Date("2024-10-23"),
+  },
+]
+
+export const mockApprovals: Approval[] = [
+  {
+    id: "approval-1",
+    bugId: "bug-3",
+    requestedBy: "user-1",
+    reviewedBy: "user-2",
+    status: "approved",
+    comments: "Looks good, merged to main",
+    createdAt: new Date("2024-10-21"),
+    updatedAt: new Date("2024-10-21"),
+  },
+  {
+    id: "approval-2",
+    bugId: "bug-5",
+    requestedBy: "user-1",
+    status: "pending",
+    createdAt: new Date("2024-10-23"),
+    updatedAt: new Date("2024-10-23"),
+  },
+]
